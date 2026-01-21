@@ -30,14 +30,14 @@ const teamMembers = [
   },
   {
     name: 'SHRUTHI DURGA C',
-    role: 'Innovator & Presenter',
+    role: 'Innovator & Tester',
     icon: <Lightbulb className="w-6 h-6" />,
     color: 'success',
     description: 'Driving data-informed decisions',
   },
   {
     name: 'DIYA MATHAN',
-    role: 'UI/UX Designer',
+    role: 'Presenter',
     icon: <Palette className="w-6 h-6" />,
     color: 'secondary',
     description: 'Communicating our vision',
