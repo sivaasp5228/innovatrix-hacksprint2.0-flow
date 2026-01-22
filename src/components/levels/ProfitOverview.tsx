@@ -192,7 +192,7 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
               </div>
             </div>
             <div className="space-y-2 text-sm">
-              {revenueData.slice(0, 4).map((item, i) => (
+              {revenueData.slice(0, 5).map((item, i) => (
                 <button
                   key={i}
                   type="button"
@@ -383,7 +383,7 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
 
         {isProfitModalOpen && (
           <div className="fixed inset-0 z-[101] flex items-center justify-center px-4 bg-black/30 backdrop-blur-sm">
-            <div className="relative w-full max-w-3xl bg-white p-6 md:p-8 rounded-lg border border-slate-200 shadow-lg max-h-96 overflow-y-auto">
+            <div className="relative w-full max-w-4xl bg-white p-6 md:p-8 rounded-lg border border-slate-200 shadow-lg max-h-[90vh] overflow-y-auto">
               <button
                 type="button"
                 onClick={() => setIsProfitModalOpen(false)}
@@ -424,7 +424,7 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
                 </div>
               </div>
 
-              <div className="rounded-lg bg-slate-50 border border-slate-200 p-4">
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 mb-6">
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-slate-600">Formula</span>
@@ -437,6 +437,103 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
                   <div className="flex justify-between">
                     <span className="text-slate-600">Cost Ratio</span>
                     <span className="text-slate-900 font-semibold">{costPercentage}%</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Revenue Breakdown */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-slate-900 mb-3">Revenue Breakdown</h4>
+                <div className="space-y-2">
+                  {revenueData.map((item, i) => (
+                    <div key={i} className="flex justify-between items-center p-3 bg-white rounded-lg border border-slate-200">
+                      <span className="text-slate-600 text-sm">{item.source}</span>
+                      <span className="font-semibold text-emerald-700">₹{(item.monthly / 1000).toFixed(0)}K/mo</span>
+                    </div>
+                  ))}
+                  <div className="flex justify-between items-center p-3 bg-emerald-50 rounded-lg border border-emerald-200 mt-2">
+                    <span className="text-slate-900 font-semibold">Total Monthly Revenue</span>
+                    <span className="font-bold text-emerald-700">₹{formatLakhsShort(totalMonthlyRevenue)}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Cost Breakdown */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-slate-900 mb-3">Cost Breakdown</h4>
+                <div className="space-y-2">
+                  {costData.map((item, i) => (
+                    <div key={i} className="flex justify-between items-center p-3 bg-white rounded-lg border border-slate-200">
+                      <span className="text-slate-600 text-sm">{item.item}</span>
+                      <span className="font-semibold text-red-700">₹{(item.amount / 1000).toFixed(0)}K/mo</span>
+                    </div>
+                  ))}
+                  <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg border border-red-200 mt-2">
+                    <span className="text-slate-900 font-semibold">Total Monthly Cost</span>
+                    <span className="font-bold text-red-700">₹{formatLakhsShort(totalMonthlyCost)}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Key Metrics */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-slate-900 mb-3">Key Financial Metrics</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="p-4 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-lg border border-emerald-200">
+                    <div className="text-xs text-slate-600 mb-1">Monthly Profit</div>
+                    <div className="font-bold text-emerald-700 text-lg">₹{monthlyProfit.toLocaleString('en-IN')}</div>
+                    <div className="text-xs text-emerald-600 mt-1">{((monthlyProfit / totalMonthlyRevenue) * 100).toFixed(1)}% of revenue</div>
+                  </div>
+                  <div className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border border-blue-200">
+                    <div className="text-xs text-slate-600 mb-1">Profitability</div>
+                    <div className="font-bold text-blue-700 text-lg">{profitMargin}% Margin</div>
+                    <div className="text-xs text-blue-600 mt-1">Industry avg: 15-20%</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Break-Even Analysis */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-slate-900 mb-3">Break-Even Analysis</h4>
+                <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div>
+                      <div className="text-xs text-slate-600 mb-1">Monthly Breakeven</div>
+                      <div className="font-bold text-amber-700">{(totalMonthlyCost / (totalMonthlyRevenue / 100)).toFixed(1)}%</div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-slate-600 mb-1">Days to Break-Even</div>
+                      <div className="font-bold text-amber-700">~{Math.ceil((totalMonthlyCost / (totalMonthlyRevenue / 30)))} days</div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-slate-600 mb-1">Monthly Surplus</div>
+                      <div className="font-bold text-emerald-700">₹{(monthlyProfit / 1000).toFixed(0)}K</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Scaling Insights */}
+              <div>
+                <h4 className="font-semibold text-slate-900 mb-3">Scaling Insights</h4>
+                <div className="space-y-2">
+                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                    <div className="flex justify-between">
+                      <span className="text-slate-600 text-sm">Revenue per Agent (monthly)</span>
+                      <span className="font-semibold text-blue-700">₹{(totalMonthlyRevenue / revenueAssumptions.agentsCount).toLocaleString('en-IN')}</span>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                    <div className="flex justify-between">
+                      <span className="text-slate-600 text-sm">Cost per Agent (monthly)</span>
+                      <span className="font-semibold text-red-700">₹{(totalMonthlyCost / revenueAssumptions.agentsCount).toLocaleString('en-IN')}</span>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                    <div className="flex justify-between">
+                      <span className="text-slate-600 text-sm">Profit per Agent (monthly)</span>
+                      <span className="font-semibold text-emerald-700">₹{(monthlyProfit / revenueAssumptions.agentsCount).toLocaleString('en-IN')}</span>
+                    </div>
                   </div>
                 </div>
               </div>
