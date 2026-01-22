@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { AlertTriangle, Clock, FileX, Users, Eye, ArrowRight, XCircle } from 'lucide-react';
+import React from 'react';
+import { AlertTriangle, Clock, FileX, Users, Eye, ArrowRight, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface ProblemStatementProps {
@@ -8,107 +8,89 @@ interface ProblemStatementProps {
 
 const problems = [
   {
-    icon: <Users className="w-8 h-8" />,
-    title: 'Job Portals Only Connect',
-    description: 'Existing platforms only connect agents and contractors. No execution metrics or accountability after job assignment.',
-    impact: 'Zero visibility into actual work progress',
-    color: 'text-destructive',
-    bgColor: 'bg-destructive/20',
+    icon: <Users className="w-5 h-5" />,
+    title: 'Limited Job Matching',
+    description: 'Platforms connect people but lack execution metrics. No accountability after assignment.',
+    impact: 'Zero visibility into work progress',
   },
   {
-    icon: <Clock className="w-8 h-8" />,
-    title: 'No Milestone Enforcement',
-    description: 'No structured milestones or progress tracking. Work delivery is based on trust, not verification.',
-    impact: 'Delays go unnoticed until deadlines',
-    color: 'text-warning',
-    bgColor: 'bg-warning/20',
+    icon: <Clock className="w-5 h-5" />,
+    title: 'No Progress Tracking',
+    description: 'Missing structured milestones and verification. Work relies on trust, not measurable progress.',
+    impact: 'Delays discovered too late',
   },
   {
-    icon: <FileX className="w-8 h-8" />,
-    title: 'Payment Without Control',
-    description: 'Payments released without execution validation. Manual invoice verification leads to disputes.',
+    icon: <FileX className="w-5 h-5" />,
+    title: 'Payment Risks',
+    description: 'Payments released without validation. Manual invoice verification causes disputes.',
     impact: 'Revenue leakage and conflicts',
-    color: 'text-secondary',
-    bgColor: 'bg-secondary/20',
   },
   {
-    icon: <Eye className="w-8 h-8" />,
-    title: 'No Execution Visibility',
-    description: 'Agents can\'t predict project outcomes. Contractor selection is guesswork, not data-driven.',
+    icon: <Eye className="w-5 h-5" />,
+    title: 'Poor Predictions',
+    description: 'Contractor selection is guesswork. No data-driven matching for success probability.',
     impact: 'High project failure rates',
-    color: 'text-primary',
-    bgColor: 'bg-primary/20',
   },
 ];
 
 const painPoints = [
-  { stakeholder: 'Agents', issues: ['Face delays & invoice disputes', 'No predictability in outcomes', 'Manual follow-ups consume time'] },
-  { stakeholder: 'Contractors', issues: ['Lack fair differentiation', 'Price-based competition only', 'Delayed payments'] },
-  { stakeholder: 'Enterprises', issues: ['High outsourcing dependency', 'Increasing project failure costs', 'Zero trust in platforms'] },
+  { stakeholder: 'Agents', issues: ['Delays and invoice disputes', 'No outcome predictability', 'Manual follow-ups'] },
+  { stakeholder: 'Contractors', issues: ['No performance differentiation', 'Price-based competition', 'Delayed payments'] },
+  { stakeholder: 'Enterprises', issues: ['High outsourcing risk', 'Project failure costs', 'Platform distrust'] },
 ];
 
 const ProblemStatement: React.FC<ProblemStatementProps> = ({ onContinue }) => {
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-
   return (
-    <div className="min-h-screen bg-gradient-hero relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid opacity-20" />
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-destructive/5 rounded-full blur-[100px]" />
-      
-      <div className="relative z-10 container mx-auto px-6 py-12">
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-6 py-12 max-w-5xl">
         {/* Header */}
-        <div className="text-center mb-12 animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-destructive/10 border border-destructive/30 mb-4">
-            <AlertTriangle className="w-4 h-4 text-destructive" />
-            <span className="text-sm font-semibold text-destructive uppercase tracking-wider">Level 1: The Problem</span>
+        <div className="mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-100 border border-slate-200 mb-4">
+            <AlertTriangle className="w-4 h-4 text-slate-700" />
+            <span className="text-xs font-semibold text-slate-700 uppercase">The Challenge</span>
           </div>
-          <h2 className="font-orbitron text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Current System <span className="text-destructive">Limitations</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-3">
+            Execution is the Missing Link
           </h2>
+          <p className="text-slate-600">Why current contractor management falls short</p>
         </div>
 
         {/* Core Insight */}
-        <div className="max-w-4xl mx-auto mb-16 animate-fade-in-up stagger-1 opacity-0">
-          <div className="game-card p-8 text-center border-destructive/30">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-destructive/20 mb-6">
-              <XCircle className="w-8 h-8 text-destructive" />
+        <div className="max-w-3xl mx-auto mb-12 p-6 bg-red-50 rounded-lg border border-red-200">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
+            <div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                The Core Problem
+              </h3>
+              <p className="text-slate-700">
+                Job failures rarely stem from lack of talent. They result from <span className="font-semibold">lack of execution control</span> — no visibility, no milestones, no predictability.
+              </p>
             </div>
-            <h3 className="font-orbitron text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Core Insight
-            </h3>
-            <p className="text-xl md:text-2xl font-rajdhani text-muted-foreground">
-              "Jobs fail not due to <span className="text-foreground font-semibold">lack of talent</span>,
-              <br />
-              but due to <span className="text-destructive font-bold">lack of execution control</span>."
-            </p>
           </div>
         </div>
 
         {/* Problem Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
           {problems.map((problem, index) => (
             <div
               key={index}
-              className={`game-card p-6 cursor-pointer transition-all duration-300 animate-fade-in-up stagger-${index + 2} opacity-0 ${
-                hoveredCard === index ? 'scale-[1.02] border-destructive/50' : ''
-              }`}
-              onMouseEnter={() => setHoveredCard(index)}
-              onMouseLeave={() => setHoveredCard(null)}
+              className="p-4 bg-white border border-slate-200 rounded-lg hover:border-slate-300 transition-colors"
             >
-              <div className="flex items-start gap-4">
-                <div className={`w-14 h-14 rounded-xl ${problem.bgColor} flex items-center justify-center shrink-0`}>
-                  <div className={problem.color}>{problem.icon}</div>
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center shrink-0 text-red-600">
+                  {problem.icon}
                 </div>
-                <div className="flex-1">
-                  <h4 className="font-orbitron text-lg font-bold text-foreground mb-2">
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-semibold text-slate-900 text-sm mb-1">
                     {problem.title}
                   </h4>
-                  <p className="text-muted-foreground text-sm mb-3">
+                  <p className="text-slate-600 text-xs mb-2 leading-relaxed">
                     {problem.description}
                   </p>
-                  <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${problem.bgColor}`}>
-                    <AlertTriangle className={`w-3 h-3 ${problem.color}`} />
-                    <span className={`text-xs font-semibold ${problem.color}`}>{problem.impact}</span>
+                  <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-50 border border-red-100">
+                    <AlertTriangle className="w-3 h-3 text-red-600" />
+                    <span className="text-xs text-red-700 font-medium">{problem.impact}</span>
                   </div>
                 </div>
               </div>
@@ -117,20 +99,20 @@ const ProblemStatement: React.FC<ProblemStatementProps> = ({ onContinue }) => {
         </div>
 
         {/* Pain Points by Stakeholder */}
-        <div className="mb-12 animate-fade-in-up stagger-6 opacity-0">
-          <h3 className="font-orbitron text-xl font-bold text-foreground text-center mb-8">
-            User Pain Points
+        <div className="mb-12">
+          <h3 className="text-lg font-bold text-slate-900 text-center mb-6">
+            Stakeholder Impact
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {painPoints.map((point, index) => (
-              <div key={index} className="glass rounded-xl p-6">
-                <h4 className="font-orbitron text-lg font-bold text-primary mb-4">
+              <div key={index} className="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                <h4 className="font-semibold text-slate-900 mb-3 text-sm">
                   {point.stakeholder}
                 </h4>
-                <ul className="space-y-3">
+                <ul className="space-y-2">
                   {point.issues.map((issue, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <XCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2 text-xs text-slate-600">
+                      <AlertCircle className="w-3 h-3 text-red-500 mt-0.5 flex-shrink-0" />
                       <span>{issue}</span>
                     </li>
                   ))}
@@ -140,29 +122,14 @@ const ProblemStatement: React.FC<ProblemStatementProps> = ({ onContinue }) => {
           </div>
         </div>
 
-        {/* Why Now */}
-        <div className="text-center mb-12 animate-fade-in-up stagger-6 opacity-0">
-          <div className="inline-flex flex-col items-center gap-4 p-6 rounded-2xl bg-muted/30 border border-border">
-            <h4 className="font-orbitron text-lg font-bold text-foreground">Why This Problem Matters Now</h4>
-            <div className="flex flex-wrap justify-center gap-4">
-              <div className="px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/30">
-                <span className="text-sm font-medium text-destructive">High outsourcing dependency</span>
-              </div>
-              <div className="px-4 py-2 rounded-lg bg-warning/10 border border-warning/30">
-                <span className="text-sm font-medium text-warning">Increasing failure costs</span>
-              </div>
-              <div className="px-4 py-2 rounded-lg bg-secondary/10 border border-secondary/30">
-                <span className="text-sm font-medium text-secondary">Zero platform trust</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* CTA */}
         <div className="text-center">
-          <Button variant="hero" size="lg" onClick={onContinue} className="group">
-            <span>See Our Solution</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <Button 
+            onClick={onContinue}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 text-base font-medium"
+          >
+            <span>See Solution</span>
+            <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TrendingUp, IndianRupee, Calculator, ArrowRight, Sparkles, CheckCircle2, Zap, X } from 'lucide-react';
+import { TrendingUp, IndianRupee, Calculator, ArrowRight, CheckCircle2, Zap, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AnimatedCounter from '@/components/AnimatedCounter';
 
@@ -116,94 +116,91 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
   }, [selectedRevenueSource, isProfitModalOpen]);
 
   return (
-    <div className="min-h-screen bg-gradient-hero relative overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-grid-animated opacity-30" />
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-profit/5 rounded-full blur-[100px]" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[80px]" />
-      
-      <div className="relative z-10 container mx-auto px-6 py-12">
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-6 py-12 max-w-6xl">
         {/* Header */}
-        <div className="text-center mb-12 animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-profit/10 border border-profit/30 mb-4">
-            <Sparkles className="w-4 h-4 text-profit" />
-            <span className="text-sm font-semibold text-profit uppercase tracking-wider">Profit First Platform</span>
+        <div className="mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-100 border border-slate-200 mb-4">
+            <IndianRupee className="w-4 h-4 text-slate-700" />
+            <span className="text-xs font-semibold text-slate-700 uppercase">Financial Overview</span>
           </div>
-          <h1 className="font-orbitron text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4">
-            Low-Cost, <span className="text-gradient-profit">High-Profit</span> Execution
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-3">
+            Operational Performance Overview
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A lean SaaS model generating sustainable profits from Day 1 / 100 AGENTS ONLY FOR DEMO
+          <p className="text-slate-600 max-w-2xl">
+            Sustainable revenue model with efficient cost structure (100 agents baseline)
           </p>
         </div>
 
         {/* Main Stats Row - COST → REVENUE → PROFIT */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
           {/* COST */}
-          <div className="game-card p-6 animate-fade-in-up stagger-1 opacity-0">
+          <div className="p-6 bg-white border border-slate-200 rounded-lg">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-destructive/20 flex items-center justify-center">
-                <Calculator className="w-6 h-6 text-destructive" />
+              <div className="w-10 h-10 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center">
+                <Calculator className="w-5 h-5 text-red-600" />
               </div>
               <div>
-                <h3 className="font-orbitron text-sm text-muted-foreground uppercase tracking-wider">Total Cost</h3>
-                <p className="text-xs text-muted-foreground">Monthly Operating</p>
+                <h3 className="text-xs font-semibold text-slate-700 uppercase">Operating Cost</h3>
+                <p className="text-xs text-slate-600">Monthly spend</p>
               </div>
             </div>
             <div className="mb-4">
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl md:text-4xl font-orbitron font-bold text-foreground">
+                <span className="text-3xl font-bold text-slate-900">
                   <AnimatedCounter end={totalMonthlyCost} prefix="₹" />
                 </span>
-                <span className="text-muted-foreground">/month</span>
+                <span className="text-slate-600">/month</span>
               </div>
-              <div className="mt-2 text-sm text-muted-foreground">
-                Yearly: <span className="text-foreground font-semibold">₹{totalYearlyCost.toLocaleString('en-IN')}</span>
-                <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-success/20 text-success">Under ₹1 Lakh</span>
+              <div className="mt-2 text-xs text-slate-600">
+                Yearly: <span className="text-slate-900 font-semibold">₹{totalYearlyCost.toLocaleString('en-IN')}</span>
               </div>
             </div>
-            <div className="space-y-2">
-              {costData.map((item, i) => (
-                <div key={i} className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">{item.item}</span>
-                  <span className="text-foreground font-medium">₹{item.amount.toLocaleString('en-IN')}</span>
+            <div className="space-y-2 text-sm">
+              {costData.slice(0, 4).map((item, i) => (
+                <div key={i} className="flex justify-between">
+                  <span className="text-slate-600">{item.item}</span>
+                  <span className="text-slate-900 font-medium">₹{item.amount.toLocaleString('en-IN')}</span>
                 </div>
               ))}
+              {costData.length > 4 && (
+                <div className="text-slate-600 text-xs pt-1">+ {costData.length - 4} more items</div>
+              )}
             </div>
           </div>
 
           {/* REVENUE */}
-          <div className="game-card game-card-success p-6 animate-fade-in-up stagger-2 opacity-0">
+          <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-lg">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-success/20 flex items-center justify-center">
-                <IndianRupee className="w-6 h-6 text-success" />
+              <div className="w-10 h-10 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center">
+                <IndianRupee className="w-5 h-5 text-emerald-700" />
               </div>
               <div>
-                <h3 className="font-orbitron text-sm text-muted-foreground uppercase tracking-wider">Total Revenue</h3>
-                <p className="text-xs text-muted-foreground">Multiple Streams</p>
+                <h3 className="text-xs font-semibold text-emerald-900 uppercase">Total Revenue</h3>
+                <p className="text-xs text-emerald-700">Multiple streams</p>
               </div>
             </div>
             <div className="mb-4">
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl md:text-4xl font-orbitron font-bold text-success neon-text-success">
+                <span className="text-3xl font-bold text-emerald-900">
                   <AnimatedCounter end={totalMonthlyRevenue} prefix="₹" />
                 </span>
-                <span className="text-muted-foreground">/month</span>
+                <span className="text-emerald-700">/month</span>
               </div>
-              <div className="mt-2 text-sm text-muted-foreground">
-                Yearly: <span className="text-success font-semibold">₹{formatLakhs(totalYearlyRevenue)}</span>
+              <div className="mt-2 text-xs text-emerald-700">
+                Yearly: <span className="text-emerald-900 font-semibold">₹{formatLakhs(totalYearlyRevenue)}</span>
               </div>
             </div>
-            <div className="space-y-3">
-              {revenueData.map((item, i) => (
+            <div className="space-y-2 text-sm">
+              {revenueData.slice(0, 4).map((item, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => setSelectedRevenueSource(item.source)}
-                  className="w-full flex justify-between items-center text-sm cursor-pointer hover:bg-success/10 rounded-md px-2 py-1 -mx-2 transition-colors"
+                  className="w-full flex justify-between items-center text-emerald-700 hover:text-emerald-900 cursor-pointer"
                 >
-                  <span className="text-muted-foreground">{item.source}</span>
-                  <span className="text-success font-medium">₹{(item.monthly / 1000).toFixed(0)}K</span>
+                  <span className="text-emerald-700">{item.source}</span>
+                  <span className="font-medium">₹{(item.monthly / 1000).toFixed(0)}K</span>
                 </button>
               ))}
             </div>
@@ -211,7 +208,7 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
 
           {/* PROFIT - Hero Card */}
           <div
-            className="game-card game-card-profit p-6 animate-fade-in-up stagger-3 opacity-0 relative overflow-visible cursor-pointer hover:border-profit/60 transition-colors"
+            className="p-6 bg-blue-50 border border-blue-200 rounded-lg cursor-pointer hover:border-blue-300 transition-colors"
             role="button"
             tabIndex={0}
             onClick={() => setIsProfitModalOpen(true)}
@@ -219,78 +216,71 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
               if (e.key === 'Enter' || e.key === ' ') setIsProfitModalOpen(true);
             }}
           >
-            <div className="absolute -top-3 -right-3 px-4 py-1.5 rounded-full bg-gradient-profit text-profit-foreground text-xs font-bold uppercase tracking-wider shadow-lg animate-pulse-slow">
-              Profitable from Day 1
-            </div>
-            
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-profit/20 flex items-center justify-center pulse-glow-profit">
-                <TrendingUp className="w-6 h-6 text-profit" />
+              <div className="w-10 h-10 rounded-lg bg-blue-100 border border-blue-200 flex items-center justify-center">
+                <TrendingUp className="w-5 h-5 text-blue-700" />
               </div>
               <div>
-                <h3 className="font-orbitron text-sm text-muted-foreground uppercase tracking-wider">Net Profit</h3>
-                <p className="text-xs text-muted-foreground">Year 1 Projection</p>
+                <h3 className="text-xs font-semibold text-blue-900 uppercase">Net Profit</h3>
+                <p className="text-xs text-blue-700">Year 1 projection</p>
               </div>
             </div>
             
-            <div className="mb-6">
+            <div className="mb-4">
               <div className="flex items-baseline gap-1">
-                <span className="text-4xl md:text-5xl font-orbitron font-bold text-profit neon-text-profit">
+                <span className="text-3xl font-bold text-blue-900">
                   <AnimatedCounter end={yearlyProfit} prefix="₹" />
                 </span>
               </div>
-              <div className="mt-3 flex items-center gap-3">
-                <div className="flex items-center gap-1.5 text-profit">
-                  <TrendingUp className="w-4 h-4" />
-                  <span className="font-bold">{profitMargin}%</span>
-                </div>
-                <span className="text-sm text-muted-foreground">Profit Margin</span>
+              <div className="mt-3 flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-blue-700" />
+                <span className="text-sm font-bold text-blue-900">{profitMargin}% margin</span>
               </div>
             </div>
 
             {/* Profit Meter */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs text-muted-foreground">
-                <span>Cost</span>
-                <span>Revenue</span>
+              <div className="flex justify-between text-xs text-slate-600">
+                <span>Cost allocation</span>
+                <span>Revenue allocation</span>
               </div>
-              <div className="progress-glow">
-                <div className="progress-glow-bar" style={{ width: profitBarWidth }} />
+              <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div className="bg-blue-600 h-full rounded-full transition-all" style={{ width: profitBarWidth }} />
               </div>
-              <div className="text-center text-xs text-muted-foreground">
-                Only <span className="text-foreground font-semibold">{costPercentage}%</span> operational cost
+              <div className="text-center text-xs text-slate-600">
+                <span className="text-slate-900 font-semibold">{costPercentage}%</span> cost ratio
               </div>
             </div>
           </div>
         </div>
 
         {/* 5-Year Projection */}
-        <div className="game-card p-8 mb-12 animate-fade-in-up stagger-4 opacity-0">
-          <h3 className="font-orbitron text-xl font-bold text-foreground mb-6 flex items-center gap-3">
-            <Zap className="w-6 h-6 text-profit" />
+        <div className="p-6 bg-slate-50 border border-slate-200 rounded-lg mb-12">
+          <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+            <Zap className="w-5 h-5 text-blue-600" />
             5-Year Profit Projection
           </h3>
           
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
             {[1, 2, 3, 4, 5].map((year) => (
-              <div key={year} className="text-center p-4 rounded-xl bg-muted/30 border border-border hover:border-profit/50 transition-colors">
-                <div className="text-sm text-muted-foreground mb-1">Year {year}</div>
-                <div className="font-orbitron text-xl font-bold text-profit">
+              <div key={year} className="text-center p-3 bg-white rounded-lg border border-slate-200">
+                <div className="text-xs text-slate-600 mb-1">Year {year}</div>
+                <div className="font-bold text-blue-600 text-sm">
                   ₹{formatLakhsShort(yearlyProfit)}
                 </div>
               </div>
             ))}
           </div>
           
-          <div className="flex items-center justify-between p-4 rounded-xl bg-profit/10 border border-profit/30">
-            <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6 text-profit" />
+          <div className="flex items-center justify-between p-4 bg-white rounded-lg border border-slate-200">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
               <div>
-                <div className="font-orbitron font-bold text-foreground">Total 5-Year Profit</div>
-                <div className="text-sm text-muted-foreground">Conservative estimate at 100 agents scale</div>
+                <div className="font-bold text-slate-900">5-Year Cumulative Profit</div>
+                <div className="text-xs text-slate-600">Conservative projection</div>
               </div>
             </div>
-            <div className="font-orbitron text-3xl font-bold text-profit neon-text-profit">
+            <div className="text-2xl font-bold text-blue-600">
               <AnimatedCounter end={yearlyProfit * 5} prefix="₹" />
             </div>
           </div>
@@ -298,54 +288,52 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
 
         {/* Key Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div className="glass rounded-xl p-6 text-center animate-fade-in-up stagger-4 opacity-0">
-            <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
-              <CheckCircle2 className="w-8 h-8 text-success" />
+          <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <div className="w-10 h-10 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center mb-3">
+              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
             </div>
-            <h4 className="font-orbitron text-lg font-bold text-foreground mb-2">High-Margin SaaS</h4>
-            <p className="text-sm text-muted-foreground">Subscription + commission model ensures recurring revenue with minimal incremental cost</p>
+            <h4 className="font-bold text-slate-900 mb-1">High-Margin Model</h4>
+            <p className="text-sm text-slate-600">Subscription + commission ensures recurring revenue with minimal variable cost</p>
           </div>
           
-          <div className="glass rounded-xl p-6 text-center animate-fade-in-up stagger-5 opacity-0">
-            <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-              <TrendingUp className="w-8 h-8 text-primary" />
+          <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <div className="w-10 h-10 rounded-lg bg-blue-100 border border-blue-200 flex items-center justify-center mb-3">
+              <TrendingUp className="w-5 h-5 text-blue-600" />
             </div>
-            <h4 className="font-orbitron text-lg font-bold text-foreground mb-2">Scalable Model</h4>
-            <p className="text-sm text-muted-foreground">Revenue grows with users while infrastructure costs remain nearly flat</p>
+            <h4 className="font-bold text-slate-900 mb-1">Scalable Growth</h4>
+            <p className="text-sm text-slate-600">Revenue increases with users while infrastructure costs remain flat</p>
           </div>
           
-          <div className="glass rounded-xl p-6 text-center animate-fade-in-up stagger-6 opacity-0">
-            <div className="w-16 h-16 rounded-full bg-profit/20 flex items-center justify-center mx-auto mb-4">
-              <IndianRupee className="w-8 h-8 text-profit" />
+          <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <div className="w-10 h-10 rounded-lg bg-amber-100 border border-amber-200 flex items-center justify-center mb-3">
+              <IndianRupee className="w-5 h-5 text-amber-600" />
             </div>
-            <h4 className="font-orbitron text-lg font-bold text-foreground mb-2">Low Barrier</h4>
-            <p className="text-sm text-muted-foreground">Under ₹1 Lakh yearly cost means break-even in just 3 months</p>
+            <h4 className="font-bold text-slate-900 mb-1">Fast Break-Even</h4>
+            <p className="text-sm text-slate-600">Under ₹1 lakh yearly cost means profitability in just 3 months</p>
           </div>
         </div>
 
         {/* CTA */}
-        <div className="text-center animate-fade-in-up stagger-6 opacity-0">
-          <Button variant="hero" size="xl" onClick={onContinue} className="group">
-            <span>Explore How It Works</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+        <div className="text-center">
+          <Button 
+            onClick={onContinue}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 text-base font-medium"
+          >
+            <span>Next Section</span>
+            <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </div>
 
         {selectedRevenueSource && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center px-4">
-            <div
-              className="absolute inset-0 bg-background/70 backdrop-blur-sm"
-              onClick={() => setSelectedRevenueSource(null)}
-            />
-
-            <div className="relative w-full max-w-2xl game-card p-6 md:p-8 border border-success/30">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-black/30 backdrop-blur-sm">
+            <div className="relative w-full max-w-2xl bg-white p-6 md:p-8 rounded-lg border border-slate-200 shadow-lg">
               <button
                 type="button"
                 onClick={() => setSelectedRevenueSource(null)}
-                className="absolute top-4 right-4 p-2 rounded-lg hover:bg-muted/40 transition-colors"
+                className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 transition-colors"
                 aria-label="Close"
               >
-                <X className="w-5 h-5 text-muted-foreground" />
+                <X className="w-5 h-5 text-slate-600" />
               </button>
 
               {(() => {
@@ -356,91 +344,34 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
                 return (
                   <>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-success/20 flex items-center justify-center">
-                        <IndianRupee className="w-6 h-6 text-success" />
+                      <div className="w-10 h-10 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center">
+                        <IndianRupee className="w-5 h-5 text-emerald-700" />
                       </div>
                       <div>
-                        <h3 className="font-orbitron text-lg font-bold text-foreground">{selected.source}</h3>
-                        <p className="text-sm text-muted-foreground">Revenue stream details</p>
+                        <h3 className="font-bold text-slate-900">{selected.source}</h3>
+                        <p className="text-sm text-slate-600">Revenue details</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                      <div className="rounded-xl bg-success/10 border border-success/30 p-4">
-                        <div className="text-xs text-muted-foreground mb-1">Monthly Revenue</div>
-                        <div className="font-orbitron text-2xl font-bold text-success">
+                      <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
+                        <div className="text-xs text-slate-600 mb-1">Monthly</div>
+                        <div className="font-bold text-emerald-700 text-lg">
                           ₹{selected.monthly.toLocaleString('en-IN')}
                         </div>
                       </div>
-                      <div className="rounded-xl bg-success/10 border border-success/30 p-4">
-                        <div className="text-xs text-muted-foreground mb-1">Yearly Revenue</div>
-                        <div className="font-orbitron text-2xl font-bold text-success">
+                      <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
+                        <div className="text-xs text-slate-600 mb-1">Yearly</div>
+                        <div className="font-bold text-emerald-700 text-lg">
                           ₹{selected.yearly.toLocaleString('en-IN')}
                         </div>
                       </div>
                     </div>
 
-                    {selected.source === 'Agent Subscriptions' && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                        <div className="rounded-xl bg-muted/30 border border-border p-4">
-                          <div className="text-xs text-muted-foreground mb-1">Agents</div>
-                          <div className="font-orbitron text-xl font-bold text-foreground">
-                            {revenueAssumptions.agentsCount}
-                          </div>
-                        </div>
-                        <div className="rounded-xl bg-muted/30 border border-border p-4">
-                          <div className="text-xs text-muted-foreground mb-1">Avg Plan / Month</div>
-                          <div className="font-orbitron text-xl font-bold text-foreground">
-                            ₹{revenueAssumptions.avgSubscriptionPerAgentPerMonth.toLocaleString('en-IN')}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {selected.source === 'Urgent / SLA Surcharge' && (
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                        <div className="rounded-xl bg-muted/30 border border-border p-4">
-                          <div className="text-xs text-muted-foreground mb-1">Jobs / Month</div>
-                          <div className="font-orbitron text-xl font-bold text-foreground">
-                            {revenueAssumptions.jobsPerMonth.toLocaleString('en-IN')}
-                          </div>
-                        </div>
-                        <div className="rounded-xl bg-muted/30 border border-border p-4">
-                          <div className="text-xs text-muted-foreground mb-1">Urgent %</div>
-                          <div className="font-orbitron text-xl font-bold text-foreground">
-                            {(revenueAssumptions.urgentJobPercentage * 100).toFixed(0)}%
-                          </div>
-                        </div>
-                        <div className="rounded-xl bg-muted/30 border border-border p-4">
-                          <div className="text-xs text-muted-foreground mb-1">Avg Surcharge</div>
-                          <div className="font-orbitron text-xl font-bold text-foreground">
-                            ₹{revenueAssumptions.avgUrgentSurchargePerJob.toLocaleString('en-IN')}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {selected.source === 'Enterprise Plan Upgrades' && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                        <div className="rounded-xl bg-muted/30 border border-border p-4">
-                          <div className="text-xs text-muted-foreground mb-1">Upgraded Agents</div>
-                          <div className="font-orbitron text-xl font-bold text-foreground">
-                            {revenueAssumptions.enterpriseUpgradedAgents}
-                          </div>
-                        </div>
-                        <div className="rounded-xl bg-muted/30 border border-border p-4">
-                          <div className="text-xs text-muted-foreground mb-1">Plan / Month</div>
-                          <div className="font-orbitron text-xl font-bold text-foreground">
-                            ₹{revenueAssumptions.enterprisePricePerAgentPerMonth.toLocaleString('en-IN')}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="rounded-xl bg-muted/30 border border-border p-4">
-                      <div className="text-sm text-foreground leading-relaxed">
-                        <div className="font-semibold text-foreground mb-2">{meta.title}</div>
-                        <div className="text-muted-foreground">{meta.description}</div>
+                    <div className="rounded-lg bg-slate-50 border border-slate-200 p-4">
+                      <div className="text-sm text-slate-700 leading-relaxed">
+                        <div className="font-semibold text-slate-900 mb-2">{meta.title}</div>
+                        <div className="text-slate-600">{meta.description}</div>
                       </div>
                     </div>
                   </>
@@ -451,117 +382,61 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
         )}
 
         {isProfitModalOpen && (
-          <div className="fixed inset-0 z-[101] flex items-center justify-center px-4">
-            <div
-              className="absolute inset-0 bg-background/70 backdrop-blur-sm"
-              onClick={() => setIsProfitModalOpen(false)}
-            />
-
-            <div className="relative w-full max-w-3xl game-card p-6 md:p-8 border border-profit/30">
+          <div className="fixed inset-0 z-[101] flex items-center justify-center px-4 bg-black/30 backdrop-blur-sm">
+            <div className="relative w-full max-w-3xl bg-white p-6 md:p-8 rounded-lg border border-slate-200 shadow-lg max-h-96 overflow-y-auto">
               <button
                 type="button"
                 onClick={() => setIsProfitModalOpen(false)}
-                className="absolute top-4 right-4 p-2 rounded-lg hover:bg-muted/40 transition-colors"
+                className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 transition-colors"
                 aria-label="Close"
               >
-                <X className="w-5 h-5 text-muted-foreground" />
+                <X className="w-5 h-5 text-slate-600" />
               </button>
 
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-profit/20 flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-profit" />
+                <div className="w-10 h-10 rounded-lg bg-blue-100 border border-blue-200 flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-blue-700" />
                 </div>
                 <div>
-                  <h3 className="font-orbitron text-lg font-bold text-foreground">Net Profit Calculation</h3>
-                  <p className="text-sm text-muted-foreground">Step-by-step (Year 1 Projection)</p>
+                  <h3 className="font-bold text-slate-900">Profit Calculation</h3>
+                  <p className="text-sm text-slate-600">Year 1 projection details</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="rounded-xl bg-success/10 border border-success/30 p-4">
-                  <div className="text-xs text-muted-foreground mb-1">Yearly Revenue</div>
-                  <div className="font-orbitron text-2xl font-bold text-success">
+                <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
+                  <div className="text-xs text-slate-600 mb-1">Yearly Revenue</div>
+                  <div className="font-bold text-emerald-700 text-lg">
                     <AnimatedCounter end={totalYearlyRevenue} prefix="₹" />
                   </div>
                 </div>
-                <div className="rounded-xl bg-destructive/10 border border-destructive/30 p-4">
-                  <div className="text-xs text-muted-foreground mb-1">Yearly Cost</div>
-                  <div className="font-orbitron text-2xl font-bold text-destructive">
+                <div className="rounded-lg bg-red-50 border border-red-200 p-4">
+                  <div className="text-xs text-slate-600 mb-1">Yearly Cost</div>
+                  <div className="font-bold text-red-700 text-lg">
                     <AnimatedCounter end={totalYearlyCost} prefix="₹" />
                   </div>
                 </div>
-                <div className="rounded-xl bg-profit/10 border border-profit/30 p-4">
-                  <div className="text-xs text-muted-foreground mb-1">Yearly Net Profit</div>
-                  <div className="font-orbitron text-2xl font-bold text-profit">
+                <div className="rounded-lg bg-blue-50 border border-blue-200 p-4">
+                  <div className="text-xs text-slate-600 mb-1">Net Profit</div>
+                  <div className="font-bold text-blue-700 text-lg">
                     <AnimatedCounter end={yearlyProfit} prefix="₹" />
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-muted/30 border border-border p-4 mb-6">
-                <div className="flex flex-col gap-3 text-sm">
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-4">
+                <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Formula</span>
-                    <span className="text-foreground font-semibold">Revenue − Cost = Profit</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Profit Margin</span>
-                    <span className="text-profit font-bold">{profitMargin}%</span>
+                    <span className="text-slate-600">Formula</span>
+                    <span className="text-slate-900 font-semibold">Revenue − Cost = Profit</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Yearly Profit Total Margin</span>
-                    <span className="text-profit font-bold">{profitMargin}%</span>
+                    <span className="text-slate-600">Profit Margin</span>
+                    <span className="text-blue-600 font-bold">{profitMargin}%</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Operational Cost</span>
-                    <span className="text-foreground font-semibold">{costPercentage}%</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="rounded-xl bg-muted/30 border border-border p-4">
-                  <div className="text-xs text-muted-foreground mb-1">Monthly Revenue</div>
-                  <div className="font-orbitron text-xl font-bold text-success">
-                    <AnimatedCounter end={totalMonthlyRevenue} prefix="₹" />
-                  </div>
-                </div>
-                <div className="rounded-xl bg-muted/30 border border-border p-4">
-                  <div className="text-xs text-muted-foreground mb-1">Monthly Cost</div>
-                  <div className="font-orbitron text-xl font-bold text-destructive">
-                    <AnimatedCounter end={totalMonthlyCost} prefix="₹" />
-                  </div>
-                </div>
-                <div className="rounded-xl bg-muted/30 border border-border p-4">
-                  <div className="text-xs text-muted-foreground mb-1">Monthly Profit</div>
-                  <div className="font-orbitron text-xl font-bold text-profit">
-                    <AnimatedCounter end={monthlyProfit} prefix="₹" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="rounded-xl bg-muted/30 border border-border p-4">
-                  <div className="font-orbitron text-sm font-bold text-foreground mb-3">Revenue Breakdown (Monthly)</div>
-                  <div className="space-y-2">
-                    {revenueData.map((r, idx) => (
-                      <div key={idx} className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">{r.source}</span>
-                        <span className="text-foreground font-medium">₹{r.monthly.toLocaleString('en-IN')}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-muted/30 border border-border p-4">
-                  <div className="font-orbitron text-sm font-bold text-foreground mb-3">Cost Breakdown (Monthly)</div>
-                  <div className="space-y-2">
-                    {costData.map((c, idx) => (
-                      <div key={idx} className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">{c.item}</span>
-                        <span className="text-foreground font-medium">₹{c.amount.toLocaleString('en-IN')}</span>
-                      </div>
-                    ))}
+                    <span className="text-slate-600">Cost Ratio</span>
+                    <span className="text-slate-900 font-semibold">{costPercentage}%</span>
                   </div>
                 </div>
               </div>

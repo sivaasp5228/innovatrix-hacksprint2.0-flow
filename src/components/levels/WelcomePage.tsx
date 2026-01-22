@@ -8,105 +8,75 @@ interface WelcomePageProps {
 
 const WelcomePage: React.FC<WelcomePageProps> = ({ onContinue }) => {
   return (
-    <div className="min-h-screen bg-gradient-hero relative overflow-hidden flex items-center justify-center">
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-grid-animated opacity-20" />
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-secondary/10 rounded-full blur-[100px] animate-pulse-slow" />
-      
-      {/* Floating particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-primary/50 rounded-full animate-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-              animationDuration: `${3 + Math.random() * 2}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="relative z-10 container mx-auto px-6 text-center">
+    <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="container mx-auto px-6 py-12 max-w-4xl">
         {/* Logo */}
-        <div className="mb-8 animate-scale-in">
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-primary via-secondary to-primary shadow-[0_0_60px_hsl(var(--primary)/0.5)] mb-6">
-            <span className="font-orbitron text-4xl font-black text-primary-foreground">IX</span>
+        <div className="mb-12">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-lg bg-slate-100 border border-slate-200">
+            <span className="text-xl font-semibold text-slate-900">IX</span>
           </div>
         </div>
 
         {/* Brand Name */}
-        <div className="animate-fade-in-up stagger-1 opacity-0">
-          <h1 className="font-orbitron text-5xl md:text-7xl lg:text-8xl font-black text-foreground tracking-tight mb-2">
-            INNOVAT<span className="text-primary neon-text">RIX</span>
+        <div className="mb-6">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900">
+            Innovatrix
           </h1>
-          <div className="h-1 w-48 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto" />
+          <div className="h-1 w-24 bg-blue-600 mt-3" />
         </div>
 
         {/* Tagline */}
-        <div className="mt-8 mb-12 animate-fade-in-up stagger-2 opacity-0">
-          <p className="text-xl md:text-2xl lg:text-3xl font-rajdhani font-medium text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            "Execution is not talent-dependent.
-            <br />
-            <span className="text-primary font-semibold">It's system-dependent.</span>"
+        <div className="mb-12">
+          <p className="text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed">
+            "Execution is not talent-dependent. It's system-dependent."
           </p>
         </div>
 
-        {/* Education Tag */}
-        <div className="mb-6 animate-fade-in-up stagger-3 opacity-0">
-          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full glass border border-secondary/30 hover-glow transition-all duration-300">
-            <GraduationCap className="w-5 h-5 text-secondary" />
-            <span className="font-rajdhani text-sm md:text-base font-semibold text-foreground tracking-wide">
-              KPR COLLEGE OF ARTS SCIENCE AND RESEARCH
+        {/* Institution Tag */}
+        <div className="mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-slate-100 border border-slate-200">
+            <GraduationCap className="w-4 h-4 text-slate-700" />
+            <span className="text-sm font-medium text-slate-700">
+              KPR College of Arts Science and Research
             </span>
           </div>
         </div>
 
         {/* Project Title */}
-        <div className="mb-12 animate-fade-in-up stagger-3 opacity-0">
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full glass border border-primary/30">
-            <Zap className="w-5 h-5 text-primary" />
-            <span className="font-rajdhani text-lg font-semibold text-foreground">Contractor Job & Work Order Management Platform</span>
+        <div className="mb-12 p-4 bg-slate-50 rounded-lg border border-slate-200">
+          <div className="flex items-start gap-2">
+            <Zap className="w-5 h-5 text-slate-700 mt-0.5 flex-shrink-0" />
+            <span className="text-base font-medium text-slate-900">
+              Contractor Job & Work Order Management Platform
+            </span>
           </div>
         </div>
 
         {/* Feature Pills */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12 animate-fade-in-up stagger-4 opacity-0">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border">
-            <Target className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-foreground">Execution Control</span>
+        <div className="flex flex-wrap gap-3 mb-12">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-md bg-slate-100 border border-slate-200">
+            <Target className="w-4 h-4 text-slate-700" />
+            <span className="text-sm text-slate-700">Execution Control</span>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border">
-            <Shield className="w-4 h-4 text-success" />
-            <span className="text-sm font-medium text-foreground">Milestone Validation</span>
+          <div className="flex items-center gap-2 px-3 py-2 rounded-md bg-slate-100 border border-slate-200">
+            <Shield className="w-4 h-4 text-slate-700" />
+            <span className="text-sm text-slate-700">Milestone Tracking</span>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border">
-            <Zap className="w-4 h-4 text-profit" />
-            <span className="text-sm font-medium text-foreground">AI-Powered Insights</span>
+          <div className="flex items-center gap-2 px-3 py-2 rounded-md bg-slate-100 border border-slate-200">
+            <Zap className="w-4 h-4 text-slate-700" />
+            <span className="text-sm text-slate-700">AI Insights</span>
           </div>
         </div>
 
         {/* CTA Button */}
-        <div className="animate-fade-in-up stagger-5 opacity-0">
+        <div>
           <Button 
-            variant="hero" 
-            size="xl" 
             onClick={onContinue}
-            className="group"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 text-base font-medium"
           >
-            <span>Explore How It Works</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <span>Explore Platform</span>
+            <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce-slow">
-          <div className="w-6 h-10 rounded-full border-2 border-primary/50 flex items-start justify-center p-2">
-            <div className="w-1.5 h-2.5 bg-primary rounded-full animate-[bounce_1s_infinite]" />
-          </div>
         </div>
       </div>
     </div>
