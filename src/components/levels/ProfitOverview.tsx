@@ -200,7 +200,7 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
                   className="w-full flex justify-between items-center text-emerald-700 hover:text-emerald-900 cursor-pointer"
                 >
                   <span className="text-emerald-700">{item.source}</span>
-                  <span className="font-medium">₹{(item.monthly / 1000).toFixed(0)}K</span>
+                  <span className="font-medium">₹{item.monthly.toLocaleString('en-IN')}</span>
                 </button>
               ))}
             </div>
@@ -448,7 +448,7 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
                   {revenueData.map((item, i) => (
                     <div key={i} className="flex justify-between items-center p-3 bg-white rounded-lg border border-slate-200">
                       <span className="text-slate-600 text-sm">{item.source}</span>
-                      <span className="font-semibold text-emerald-700">₹{(item.monthly / 1000).toFixed(0)}K/mo</span>
+                      <span className="font-semibold text-emerald-700">₹{item.monthly.toLocaleString('en-IN')}/mo</span>
                     </div>
                   ))}
                   <div className="flex justify-between items-center p-3 bg-emerald-50 rounded-lg border border-emerald-200 mt-2">
@@ -465,7 +465,7 @@ const ProfitOverview: React.FC<ProfitOverviewProps> = ({ onContinue }) => {
                   {costData.map((item, i) => (
                     <div key={i} className="flex justify-between items-center p-3 bg-white rounded-lg border border-slate-200">
                       <span className="text-slate-600 text-sm">{item.item}</span>
-                      <span className="font-semibold text-red-700">₹{(item.amount / 1000).toFixed(0)}K/mo</span>
+                      <span className="font-semibold text-red-700">₹{item.amount.toLocaleString('en-IN')}/mo</span>
                     </div>
                   ))}
                   <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg border border-red-200 mt-2">
